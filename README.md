@@ -1,51 +1,99 @@
+# DocuMind AI – Intelligent Document Q&A Assistant
 
+An AI-powered document question-answering application built using Retrieval-Augmented Generation (RAG).
 
-from retriever import retrieve_documents
-from llm import generate_answer
+## Project Overview
 
+DocuMind AI allows users to upload PDF documents and ask questions about their contents. It retrieves relevant information using semantic search and generates context-aware answers using a locally running Large Language Model.
 
-def ask_question(question):
+## Technologies Used
 
-    documents = retrieve_documents(question)
+- Python
+- Streamlit
+- PyPDF2
+- Sentence Transformers (all-MiniLM-L6-v2)
+- FAISS Vector Database
+- Ollama (Llama 3.2)
+- Retrieval-Augmented Generation (RAG)
 
-    if not documents:
-        return "No relevant information found in the uploaded PDF."
+## Key Features
 
-    context = "\n\n".join(
-        [doc["text"] for doc in documents]
-    )
+- PDF document upload
+- Text extraction and preprocessing
+- Intelligent text chunking
+- Semantic search using embeddings
+- FAISS-based vector retrieval
+- AI-powered question answering
+- Local LLM integration
+- Context-based responses to reduce hallucinations
 
-    prompt = f"""
-Answer the question using ONLY the context below.
-Do not make up information.
+## Project Structure
 
-If the answer is unavailable, say:
-"The answer is not available in the uploaded PDF."
+```text
+DocuMind-AI/
+├── app.py
+├── pdf_loader.py
+├── text_splitter.py
+├── embeddings.py
+├── vector_store.py
+├── retriever.py
+├── llm.py
+├── rag_pipeline.py
+├── requirements.txt
+├── README.md
+└── data/
+```
 
-Context:
-{context}
+## Installation and Setup
 
-Question:
-{question}
+1. Clone the repository:
 
-Answer:
-"""
+```bash
+git clone https://github.com/shamilisangavi/DocuMind-AI.git
+cd DocuMind-AI
+```
 
-    return generate_answer(prompt)
+2. Create and activate a virtual environment:
 
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
 
-if __name__ == "__main__":
+3. Install dependencies:
 
-    print("========== DOCUMIND AI ==========")
+```bash
+pip install -r requirements.txt
+```
 
-    while True:
+4. Install Ollama and pull the model:
 
-        question = input("\nAsk a question (type exit to stop): ")
+```bash
+ollama pull llama3.2:1b
+```
 
-        if question.lower().strip() == "exit":
-            break
+5. Start the application:
 
-        answer = ask_question(question)
+```bash
+streamlit run app.py
+```
 
-        print("\nAI Answer:")
-        print(answer)
+## How It Works
+
+1. Upload a PDF document.
+2. Extract and preprocess its text.
+3. Split the text into smaller chunks.
+4. Generate vector embeddings.
+5. Store embeddings in FAISS.
+6. Retrieve relevant chunks based on the user's question.
+7. Generate an answer using Ollama.
+
+## Author
+
+Shamili V
+
+GitHub: https://github.com/shamilisangavi
+
+## Project Purpose
+
+Developed as an AI/Generative AI project to demonstrate practical implementation of Retrieval-Augmented Generation and intelligent document question answering.
